@@ -1,17 +1,8 @@
 name: Update A Stock Dashboard
 
+# Automatic refresh paused; maintainers can run it manually if needed.
 on:
-  # One official evening edition each day. GitHub Actions can delay or drop a
-  # single scheduled run, especially on the hour, so use two queued retries.
-  # The script exits before any model call once today's evening edition exists.
-  schedule:
-    - cron: "7 10 * * *"   # 18:07 China time: primary run
-    - cron: "27 10 * * *"  # 18:27 China time: retry only if primary failed
-    - cron: "47 10 * * *"  # 18:47 China time: final retry only if still stale
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/manual-refresh"
 
 permissions:
   contents: write
